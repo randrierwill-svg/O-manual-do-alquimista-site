@@ -1,0 +1,305 @@
+/* --- Reset Básico e Configurações Gerais --- */
+:root {
+    --bg-color: #0a0a0a;
+    --primary-text: #f0f0f0;
+    --secondary-text: #a0a0a0;
+    --accent-color: #00ff85;
+    --card-bg: #1a1a1a;
+    --border-color: #2a2a2a;
+    --font-family: 'Poppins', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--bg-color);
+    color: var(--primary-text);
+}
+
+.container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* --- Estilos Gerais de Texto --- */
+h1, h2 {
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 2rem;
+    line-height: 1.2;
+}
+
+h1 {
+    font-size: clamp(2.5rem, 6vw, 4rem); /* Fonte responsiva */
+    text-shadow: 0 0 15px rgba(0, 255, 133, 0.3);
+}
+
+h2 {
+    font-size: clamp(2rem, 5vw, 2.8rem);
+}
+
+p {
+    color: var(--secondary-text);
+    line-height: 1.7;
+    max-width: 650px;
+    margin: 0 auto;
+}
+
+/* --- Botão Call-to-Action (CTA) --- */
+.cta-button {
+    display: inline-block;
+    background-color: var(--accent-color);
+    color: #000;
+    font-weight: 700;
+    text-decoration: none;
+    padding: 18px 40px;
+    border-radius: 8px;
+    margin-top: 2rem;
+    text-transform: uppercase;
+    box-shadow: 0 0 20px rgba(0, 255, 133, 0.4);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    animation: pulse-glow 2s infinite ease-in-out;
+}
+
+.cta-button:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 0 35px rgba(0, 255, 133, 0.7);
+}
+
+@keyframes pulse-glow {
+    0% { box-shadow: 0 0 20px rgba(0, 255, 133, 0.4); }
+    50% { box-shadow: 0 0 30px rgba(0, 255, 133, 0.6); }
+    100% { box-shadow: 0 0 20px rgba(0, 255, 133, 0.4); }
+}
+
+/* --- Seções Específicas --- */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 40px 0;
+    background: radial-gradient(circle, #111 0%, #0a0a0a 70%);
+}
+
+.hero .subtitle {
+    font-size: 1.2rem;
+    font-weight: 300;
+    margin-top: 1rem;
+}
+
+section {
+    padding: 80px 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.intro-section p {
+    text-align: center;
+    font-size: 1.1rem;
+}
+
+/* Grid de Módulos/Cards */
+.modules-section .grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    margin-top: 3rem;
+}
+
+.card {
+    background-color: var(--card-bg);
+    padding: 30px;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    text-align: center;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    border-color: var(--accent-color);
+}
+
+.card-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.card h4 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    color: var(--primary-text);
+}
+
+/* Seção "Para Quem é" */
+.who-is-it-for {
+    text-align: center;
+}
+.who-is-it-for ul {
+    list-style: none;
+    max-width: 600px;
+    margin: 2rem auto 0 auto;
+    text-align: left;
+}
+.who-is-it-for li {
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+    color: var(--secondary-text);
+}
+.who-is-it-for li::before {
+    content: '✓';
+    color: var(--accent-color);
+    font-weight: bold;
+    margin-right: 10px;
+}
+
+/* Seção FAQ */
+.faq-item {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+.faq-question {
+    width: 100%;
+    background: none;
+    border: none;
+    color: var(--primary-text);
+    padding: 20px;
+    font-size: 1.2rem;
+    text-align: left;
+    cursor: pointer;
+    position: relative;
+    font-family: var(--font-family);
+}
+.faq-question::after {
+    content: '+';
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 2rem;
+    color: var(--accent-color);
+    transition: transform 0.3s ease;
+}
+.faq-question.active::after {
+    transform: translateY(-50%) rotate(45deg);
+}
+.faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.5s ease;
+}
+.faq-answer p {
+    padding: 0 20px 20px 20px;
+    text-align: left;
+}
+
+/* CTA Final e Rodapé */
+.final-cta {
+    text-align: center;
+    background-color: var(--card-bg);
+}
+footer {
+    padding: 40px 0;
+    text-align: center;
+    color: var(--secondary-text);
+}
+
+.newsletter-form {
+    margin-bottom: 20px; /* Ajuste de margem */
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.newsletter-form input {
+    padding: 10px;
+    width: 300px;
+    max-width: 100%;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    background-color: var(--card-bg);
+    color: var(--primary-text);
+}
+
+.newsletter-form button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    background-color: var(--accent-color);
+    color: #000;
+    cursor: pointer;
+    font-weight: 700;
+    transition: background-color 0.3s ease;
+}
+
+.newsletter-form button:hover {
+    background-color: #00e676;
+}
+
+.copyright {
+    margin-top: 20px;
+    font-size: 0.9rem;
+    opacity: 0.7;
+}
+
+/* Animações de Scroll */
+.animate-on-scroll {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+.animate-on-scroll.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* --- Ícones Sociais Fixos --- */
+.fixed-socials {
+    position: fixed; /* Mantém o elemento fixo na tela */
+    bottom: 20px;    /* Distância da parte de baixo */
+    right: 20px;     /* Distância da direita */
+    z-index: 1000;   /* Garante que fique acima de outros elementos */
+    display: flex;
+    flex-direction: column; /* Empilha os ícones verticalmente */
+    gap: 25px;       /* Espaço entre os ícones */
+}
+
+.social-link {
+    display: flex;
+    flex-direction: column; /* Empilha o ícone e o texto */
+    align-items: center;    /* Centraliza horizontalmente */
+    text-decoration: none;
+    color: var(--secondary-text); /* Cor cinza padrão */
+    transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.social-link:hover {
+    color: var(--accent-color); /* Muda para verde neon */
+    transform: scale(1.1);      /* Aumenta o tamanho no hover */
+}
+
+.social-link i {
+    font-size: 2.5rem;  /* Tamanho do ícone */
+    margin-bottom: 5px; /* Espaço entre o ícone e o texto */
+}
+
+.social-link span {
+    font-size: 0.8rem;   /* Tamanho do texto */
+    font-weight: 300;
+    text-align: center;
+}
